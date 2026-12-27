@@ -7,7 +7,7 @@
 
 <div align="center">
 
-<img src="./github-metrics.svg" width="100%" alt="Isometric GitHub contribution calendar"/>
+<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution graph"/>
 
 </div>
 
