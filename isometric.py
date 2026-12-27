@@ -4,8 +4,9 @@ from datetime import date
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{
 contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
 
-COLORS = {"NONE": "#2d333b", "FIRST_QUARTILE": "#0e6b34", "SECOND_QUARTILE": "#1a8f45",
-          "THIRD_QUARTILE": "#2fbf5b", "FOURTH_QUARTILE": "#56e879"}
+COLORS = {"NONE": "#ebedf0", "FIRST_QUARTILE": "#9be9a8", "SECOND_QUARTILE": "#40c463",
+          "THIRD_QUARTILE": "#30a14e", "FOURTH_QUARTILE": "#216e39"}
+GREEN, DARK, GREY = "#116329", "#1f2328", "#59636e"
 
 
 def fetch():
@@ -21,60 +22,78 @@ def shade(color, factor):
     return "#" + "".join(f"{int(int(color[i:i+2], 16) * factor):02x}" for i in (1, 3, 5))
 
 
-def text(x, y, value, size=14, fill="#8b949e", anchor="start"):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{value}</text>'
+def text(x, y, value, size=15, fill=GREY, weight=400, anchor="start"):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
+            f'font-weight="{weight}" text-anchor="{anchor}">{value}</text>')
 
 
-def stat(x, y, value, label, sub):
-    return (text(x, y, value, 34, "#3fd66b", "middle") + text(x, y + 22, label, 14, "#e6edf3", "middle")
-            + text(x, y + 40, sub, 12, anchor="middle"))
+def card(x, width, title):
+    return (f'<rect x="{x}" y="640" width="{width}" height="140" rx="8" fill="none" stroke="#d1d9e0"/>'
+            + text(x + 20, 672, title, 17, DARK, 600))
+
+
+def stat(x, label, value, sub, unit=""):
+    unit = f'<tspan font-size="15" font-weight="400"> {unit}</tspan>' if unit else ""
+    return text(x, 703, label, 14, DARK) + text(x, 736, f"{value}{unit}", 26, GREEN, 700) + text(x, 761, sub, 13)
+
+
+def nice(day):
+    return date.fromisoformat(day["date"]).strftime("%b %-d")
+
+
+def span(run):
+    if not run:
+        return "No active streak"
+    return nice(run[0]) if len(run) == 1 else f"{nice(run[0])} – {nice(run[-1])}"
 
 
 def render(weeks):
     days = [d for w in weeks for d in w["contributionDays"]]
-    counts = [d["contributionCount"] for d in days]
-    top = max(counts) or 1
-    nice = lambda s: date.fromisoformat(s).strftime("%b %d")
+    total = sum(d["contributionCount"] for d in days)
+    best = max(days, key=lambda d: d["contributionCount"])
+    top = best["contributionCount"] or 1
 
-    longest = run = 0
-    for c in counts:
-        run = run + 1 if c else 0
-        longest = max(longest, run)
+    longest, run = [], []
+    for d in days:
+        run = run + [d] if d["contributionCount"] else []
+        if len(run) > len(longest):
+            longest = run
 
     # A day that isn't over yet shouldn't break the current streak
-    past = counts[:-1] if counts[-1] == 0 else counts
-    current = 0
-    for c in reversed(past):
-        if not c:
+    past = days[:-1] if days[-1]["contributionCount"] == 0 else days
+    current = []
+    for d in reversed(past):
+        if not d["contributionCount"]:
             break
-        current += 1
+        current.insert(0, d)
 
-    best = max(days, key=lambda d: d["contributionCount"])
-    week = sum(d["contributionCount"] for d in weeks[-1]["contributionDays"])
+    this_week = weeks[-1]["contributionDays"]
+    full = lambda d: date.fromisoformat(d["date"]).strftime("%b %-d, %Y")
 
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
-           '<rect width="1000" height="700" rx="10" fill="#0d1117"/>']
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
+           '<rect width="1000" height="800" rx="10" fill="#ffffff"/>']
 
     # Blocks, drawn back to front
     for w, wk in enumerate(weeks):
         for day in wk["contributionDays"]:
             d = (date.fromisoformat(day["date"]).weekday() + 1) % 7  # Sunday = 0
-            x, y = 132 + (w - d) * 16, 120 + (w + d) * 9.2
-            h = 3 + day["contributionCount"] / top * 100
+            x, y = 132 + (w - d) * 16, 115 + (w + d) * 8.5
+            h = 4 + day["contributionCount"] / top * 90
             c = COLORS[day["contributionLevel"]]
             t = y - h
-            faces = [(f"{x-15},{t} {x},{t+8.6} {x},{y+8.6} {x-15},{y}", shade(c, .75)),
-                     (f"{x+15},{t} {x},{t+8.6} {x},{y+8.6} {x+15},{y}", shade(c, .55)),
-                     (f"{x},{t-8.6} {x+15},{t} {x},{t+8.6} {x-15},{t}", c)]
+            faces = [(f"{x-16},{t} {x},{t+8.5} {x},{y+8.5} {x-16},{y}", shade(c, .9)),
+                     (f"{x+16},{t} {x},{t+8.5} {x},{y+8.5} {x+16},{y}", shade(c, .78)),
+                     (f"{x},{t-8.5} {x+16},{t} {x},{t+8.5} {x-16},{t}", c)]
             out += [f'<polygon points="{p}" fill="{f}"/>' for p, f in faces]
 
-    out += [text(690, 40, "Contributions", 18, "#e6edf3"),
-            stat(720, 90, sum(counts), "Total", f'{nice(days[0]["date"])} – {nice(days[-1]["date"])}'),
-            stat(830, 90, week, "This week", ""),
-            stat(930, 90, best["contributionCount"], "Best day", nice(best["date"])),
-            text(40, 550, "Streaks", 18, "#e6edf3"),
-            stat(90, 600, f"{longest}d", "Longest", ""),
-            stat(220, 600, f"{current}d", "Current", ""),
+    out += [card(20, 600, "Contributions"),
+            text(600, 672, f"{full(days[0])} – {full(days[-1])}", 14, anchor="end"),
+            stat(40, "Total", f"{total:,}", f"{total / len(days):.1f} per day"),
+            stat(240, "This week", sum(d["contributionCount"] for d in this_week), span(this_week)),
+            stat(440, "Best day", best["contributionCount"], nice(best)),
+            card(640, 340, "Streaks"),
+            stat(660, "Longest", len(longest), span(longest), "days"),
+            stat(820, "Current", len(current), span(current), "days"),
             "</svg>"]
     return "\n".join(out)
 
