@@ -8,7 +8,7 @@
 </div>
 
 <div align="center">
-<img src="./isometric.svg?v=3" width="100%" alt="Isometric GitHub contributions"/>
+<img src="./isometric.svg?v=4" width="100%" alt="Isometric GitHub contributions"/>
 
 </div>
 
