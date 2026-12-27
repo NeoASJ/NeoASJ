@@ -4,7 +4,7 @@ from datetime import date
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{
 contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
 
-COLORS = {"NONE": "#ebedf0", "FIRST_QUARTILE": "#9be9a8", "SECOND_QUARTILE": "#40c463",
+COLORS = {"NONE": "#ffffff", "FIRST_QUARTILE": "#9be9a8", "SECOND_QUARTILE": "#40c463",
           "THIRD_QUARTILE": "#30a14e", "FOURTH_QUARTILE": "#216e39"}
 GREEN, DARK, GREY = "#116329", "#1f2328", "#59636e"
 
@@ -28,7 +28,7 @@ def text(x, y, value, size=15, fill=GREY, weight=400, anchor="start"):
 
 
 def card(x, width, title):
-    return (f'<rect x="{x}" y="640" width="{width}" height="140" rx="8" fill="none" stroke="#d1d9e0"/>'
+    return (f'<rect x="{x}" y="640" width="{width}" height="140" rx="8" fill="#ffffff" stroke="#d1d9e0"/>'
             + text(x + 20, 672, title, 17, DARK, 600))
 
 
@@ -71,7 +71,7 @@ def render(weeks):
     full = lambda d: date.fromisoformat(d["date"]).strftime("%b %-d, %Y")
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
-           '<rect width="1000" height="800" rx="10" fill="#ffffff"/>']
+           '<rect width="1000" height="800" rx="10" fill="#000000"/>']
 
     # Blocks, drawn back to front
     for w, wk in enumerate(weeks):
@@ -84,7 +84,7 @@ def render(weeks):
             faces = [(f"{x-16},{t} {x},{t+8.5} {x},{y+8.5} {x-16},{y}", shade(c, .9)),
                      (f"{x+16},{t} {x},{t+8.5} {x},{y+8.5} {x+16},{y}", shade(c, .78)),
                      (f"{x},{t-8.5} {x+16},{t} {x},{t+8.5} {x-16},{t}", c)]
-            out += [f'<polygon points="{p}" fill="{f}"/>' for p, f in faces]
+            out += [f'<polygon points="{p}" fill="{f}" stroke="#d1d9e0" stroke-width="0.5"/>' for p, f in faces]
 
     out += [card(20, 600, "Contributions"),
             text(600, 672, f"{full(days[0])} – {full(days[-1])}", 14, anchor="end"),
