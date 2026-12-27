@@ -13,8 +13,6 @@
 
 </div>
 
-## 🌐 Let's Connect & Collaborate
-
 <div align="center">
 
 <a href="https://www.linkedin.com/in/anush-s-jathan/">
