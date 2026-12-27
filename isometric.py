@@ -77,8 +77,16 @@ def render(weeks):
     this_week = weeks[-1]["contributionDays"]
     full = lambda d: date.fromisoformat(d["date"]).strftime("%b %-d, %Y")
 
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
-           '<rect width="1000" height="800" rx="10" fill="#0d1117"/>']
+    # Start the image just above the tallest block, so there is no empty space on top
+    ys = []
+    for w, wk in enumerate(weeks):
+        for day in wk["contributionDays"]:
+            d = (date.fromisoformat(day["date"]).weekday() + 1) % 7
+            ys.append(115 + (w + d) * 8.5 - (4 + day["contributionCount"] / top * 90) - 8.5)
+    crop = int(min(ys)) - 12
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {crop} 1000 {800 - crop}" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
+           f'<rect y="{crop}" width="1000" height="{800 - crop}" rx="10" fill="#0d1117"/>']
 
     # Blocks, drawn back to front
     for w, wk in enumerate(weeks):
@@ -112,4 +120,3 @@ def render(weeks):
 if __name__ == "__main__":
     with open("isometric.svg", "w", encoding="utf-8") as f:
         f.write(render(fetch()))
-              
