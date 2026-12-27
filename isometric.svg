@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1000" height="800" rx="10" fill="#000000"/>
+<rect width="1000" height="800" rx="10" fill="#0D1117"/>
 <polygon points="116,111.0 132,119.5 132,123.5 116,115.0" fill="#e5e5e5" stroke="#d1d9e0" stroke-width="0.5"/>
 <polygon points="148,111.0 132,119.5 132,123.5 148,115.0" fill="#c6c6c6" stroke="#d1d9e0" stroke-width="0.5"/>
 <polygon points="132,102.5 148,111.0 132,119.5 116,111.0" fill="#ffffff" stroke="#d1d9e0" stroke-width="0.5"/>
@@ -1092,13 +1092,13 @@
 <polygon points="836,595.5 852,604.0 852,608.0 836,599.5" fill="#e5e5e5" stroke="#d1d9e0" stroke-width="0.5"/>
 <polygon points="868,595.5 852,604.0 852,608.0 868,599.5" fill="#c6c6c6" stroke="#d1d9e0" stroke-width="0.5"/>
 <polygon points="852,587.0 868,595.5 852,604.0 836,595.5" fill="#ffffff" stroke="#d1d9e0" stroke-width="0.5"/>
-<polygon points="948,487.75 964,496.25 964,565.5 948,557.0" fill="#1d6333" stroke="#d1d9e0" stroke-width="0.5"/>
-<polygon points="980,487.75 964,496.25 964,565.5 980,557.0" fill="#19552c" stroke="#d1d9e0" stroke-width="0.5"/>
-<polygon points="964,479.25 980,487.75 964,496.25 948,487.75" fill="#216e39" stroke="#d1d9e0" stroke-width="0.5"/>
+<polygon points="948,483.25 964,491.75 964,565.5 948,557.0" fill="#1d6333" stroke="#d1d9e0" stroke-width="0.5"/>
+<polygon points="980,483.25 964,491.75 964,565.5 980,557.0" fill="#19552c" stroke="#d1d9e0" stroke-width="0.5"/>
+<polygon points="964,474.75 980,483.25 964,491.75 948,483.25" fill="#216e39" stroke="#d1d9e0" stroke-width="0.5"/>
 <rect x="20" y="640" width="600" height="140" rx="8" fill="#ffffff" stroke="#d1d9e0"/><text x="40" y="672" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">Contributions</text>
 <text x="600" y="672" font-size="14" fill="#59636e" font-weight="400" text-anchor="end">Dec 28, 2025 – Dec 27, 2026</text>
-<text x="40" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Total</text><text x="40" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">156</text><text x="40" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">0.4 per day</text>
-<text x="240" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">This week</text><text x="240" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">29</text><text x="240" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Dec 27</text>
+<text x="40" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Total</text><text x="40" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">158</text><text x="40" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">0.4 per day</text>
+<text x="240" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">This week</text><text x="240" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">31</text><text x="240" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Dec 27</text>
 <text x="440" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Best day</text><text x="440" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">40</text><text x="440" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Mar 31</text>
 <rect x="640" y="640" width="340" height="140" rx="8" fill="#ffffff" stroke="#d1d9e0"/><text x="660" y="672" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">Streaks</text>
 <text x="660" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Longest</text><text x="660" y="736" font-size="26" fill="#116329" font-weight="700" text-anchor="start">2<tspan font-size="15" font-weight="400"> days</tspan></text><text x="660" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Jan 30 – Jan 31</text>
