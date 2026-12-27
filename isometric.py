@@ -47,6 +47,13 @@ def span(run):
     return nice(run[0]) if len(run) == 1 else f"{nice(run[0])} – {nice(run[-1])}"
 
 
+def faces(x, y, h, c):
+    t = y - h
+    return [(f"{x-16},{t} {x},{t+8.5} {x},{y+8.5} {x-16},{y}", shade(c, .9)),
+            (f"{x+16},{t} {x},{t+8.5} {x},{y+8.5} {x+16},{y}", shade(c, .78)),
+            (f"{x},{t-8.5} {x+16},{t} {x},{t+8.5} {x-16},{t}", c)]
+
+
 def render(weeks):
     days = [d for w in weeks for d in w["contributionDays"]]
     total = sum(d["contributionCount"] for d in days)
@@ -71,7 +78,7 @@ def render(weeks):
     full = lambda d: date.fromisoformat(d["date"]).strftime("%b %-d, %Y")
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
-           '<rect width="1000" height="800" rx="10" fill="#0D1117"/>']
+           '<rect width="1000" height="800" rx="10" fill="#0d1117"/>']
 
     # Blocks, drawn back to front
     for w, wk in enumerate(weeks):
@@ -80,11 +87,15 @@ def render(weeks):
             x, y = 132 + (w - d) * 16, 115 + (w + d) * 8.5
             h = 4 + day["contributionCount"] / top * 90
             c = COLORS[day["contributionLevel"]]
-            t = y - h
-            faces = [(f"{x-16},{t} {x},{t+8.5} {x},{y+8.5} {x-16},{y}", shade(c, .9)),
-                     (f"{x+16},{t} {x},{t+8.5} {x},{y+8.5} {x+16},{y}", shade(c, .78)),
-                     (f"{x},{t-8.5} {x+16},{t} {x},{t+8.5} {x-16},{t}", c)]
-            out += [f'<polygon points="{p}" fill="{f}" stroke="#d1d9e0" stroke-width="0.5"/>' for p, f in faces]
+            full_faces, flat_faces = faces(x, y, h, c), faces(x, y, 4, c)
+            for (points, fill), (flat, _) in zip(full_faces, flat_faces):
+                anim = ""
+                if day["contributionCount"]:
+                    start = 0.02 + w / len(weeks) * 0.3  # wave from left to right
+                    anim = (f'<animate attributeName="points" dur="8s" repeatCount="indefinite" '
+                            f'values="{flat};{flat};{points};{points};{flat}" '
+                            f'keyTimes="0;{start:.3f};{start + 0.15:.3f};0.93;1"/>')
+                out.append(f'<polygon points="{points}" fill="{fill}" stroke="#d1d9e0" stroke-width="0.5">{anim}</polygon>')
 
     out += [card(20, 600, "Contributions"),
             text(600, 672, f"{full(days[0])} – {full(days[-1])}", 14, anchor="end"),
@@ -101,3 +112,4 @@ def render(weeks):
 if __name__ == "__main__":
     with open("isometric.svg", "w", encoding="utf-8") as f:
         f.write(render(fetch()))
+              
