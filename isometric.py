@@ -6,7 +6,7 @@ contributionCalendar{weeks{contributionDays{date contributionCount contributionL
 
 COLORS = {"NONE": "#ffffff", "FIRST_QUARTILE": "#9be9a8", "SECOND_QUARTILE": "#40c463",
           "THIRD_QUARTILE": "#30a14e", "FOURTH_QUARTILE": "#216e39"}
-GREEN, DARK, GREY = "#116329", "#1f2328", "#59636e"
+GREEN, DARK, GREY = "#00FF88", "#1f2328", "#59636e"
 
 
 def fetch():
