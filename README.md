@@ -2,7 +2,7 @@
 
 <!-- Dynamic Typing Animation -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&multiline=true&width=800&height=100&lines=Deep+Learning+Specialist+%7C+AI+Solutions+Developer;Turning+Complex+Data+into+Actionable+Insights" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=00FF88&center=true&vCenter=true&multiline=true&width=800&height=100&lines=Deep+Learning+Specialist+%7C+AI+Solutions+Developer;Turning+Complex+Data+into+Actionable+Insights" alt="Typing SVG" />
 </p>
 
 
