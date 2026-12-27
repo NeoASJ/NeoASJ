@@ -5,8 +5,6 @@
 
 </div>
 
-## 🌌 3D Contribution Graph
-
 <div align="center">
 
 <img src="./profile-3d-contrib/profile-season.svg" width="100%" alt="3D GitHub Contribution Graph"/>
@@ -27,16 +25,3 @@
 
 <br/><br/>
 
-### 💭 Random Dev Quote
-
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Random developer quote"/>
-
-<br/>
-
-<i>⚡ "Data is the new oil, but AI is the refinery that transforms it into value" ⚡</i>
-
-<br/><br/>
-
-<b>Open to collaborations on innovative AI/ML projects!</b>
-
-</div>
