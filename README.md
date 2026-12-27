@@ -6,8 +6,7 @@
 </div>
 
 <div align="center">
-
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution graph"/>
+<img src="./isometric.svg" width="100%" alt="Isometric GitHub contributions"/>
 
 </div>
 
