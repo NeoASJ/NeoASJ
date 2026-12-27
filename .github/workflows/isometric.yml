@@ -1,0 +1,26 @@
+name: Isometric Contributions
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Draw graph
+        run: python3 isometric.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Commit graph
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add isometric.svg
+          git diff --cached --quiet || (git commit -m "Update isometric graph" && git push)
