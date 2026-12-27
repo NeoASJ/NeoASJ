@@ -71,7 +71,7 @@ def render(weeks):
     full = lambda d: date.fromisoformat(d["date"]).strftime("%b %-d, %Y")
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
-           '<rect width="1000" height="800" rx="10" fill="#000000"/>']
+           '<rect width="1000" height="800" rx="10" fill="#0D1117"/>']
 
     # Blocks, drawn back to front
     for w, wk in enumerate(weeks):
