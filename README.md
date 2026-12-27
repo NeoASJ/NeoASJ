@@ -1,7 +1,4 @@
-<div align="center">
 
-<!-- Animated Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Data%20Science%20%7C%20AI%20Innovator&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Transforming%20Raw%20Data%20into%20Intelligent%20Solutions&descAlignY=51&descAlign=50" width="100%" alt="Data Science and AI Innovator"/>
 
 <!-- Dynamic Typing Animation -->
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&multiline=true&width=800&height=100&lines=Machine+Learning+Engineer+%7C+Deep+Learning+Specialist;RAG+Architect+%7C+AI+Solutions+Developer;Turning+Complex+Data+into+Actionable+Insights" alt="Typing SVG"/>
