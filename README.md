@@ -1,5 +1,4 @@
 <div>
-
 <!-- Dynamic Typing Animation -->
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=00FF88&center=true&vCenter=true&multiline=true&width=800&height=100&lines=Deep+Learning+Specialist+%7C+AI+Solutions+Developer;Turning+Complex+Data+into+Actionable+Insights" alt="Typing SVG" />
@@ -9,7 +8,7 @@
 </div>
 
 <div align="center">
-<img src="./isometric.svg?v=2" width="100%" alt="Isometric GitHub contributions"/>
+<img src="./isometric.svg?v=3" width="100%" alt="Isometric GitHub contributions"/>
 
 </div>
 
