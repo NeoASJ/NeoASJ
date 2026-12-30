@@ -1101,10 +1101,13 @@
 <polygon points="916,570.0 932,578.5 932,582.5 916,574.0" fill="#e5e5e5" stroke="#d1d9e0" stroke-width="0.5"></polygon>
 <polygon points="948,570.0 932,578.5 932,582.5 948,574.0" fill="#c6c6c6" stroke="#d1d9e0" stroke-width="0.5"></polygon>
 <polygon points="932,561.5 948,570.0 932,578.5 916,570.0" fill="#ffffff" stroke="#d1d9e0" stroke-width="0.5"></polygon>
+<polygon points="900,578.5 916,587.0 916,591.0 900,582.5" fill="#e5e5e5" stroke="#d1d9e0" stroke-width="0.5"></polygon>
+<polygon points="932,578.5 916,587.0 916,591.0 932,582.5" fill="#c6c6c6" stroke="#d1d9e0" stroke-width="0.5"></polygon>
+<polygon points="916,570.0 932,578.5 916,587.0 900,578.5" fill="#ffffff" stroke="#d1d9e0" stroke-width="0.5"></polygon>
 <rect x="20" y="640" width="600" height="140" rx="8" fill="#ffffff" stroke="#d1d9e0"/><text x="40" y="672" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">Contributions</text>
-<text x="600" y="672" font-size="14" fill="#59636e" font-weight="400" text-anchor="end">Dec 28, 2025 – Dec 29, 2026</text>
+<text x="600" y="672" font-size="14" fill="#59636e" font-weight="400" text-anchor="end">Dec 28, 2025 – Dec 30, 2026</text>
 <text x="40" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Total</text><text x="40" y="736" font-size="26" fill="#00FF88" font-weight="700" text-anchor="start">166</text><text x="40" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">0.5 per day</text>
-<text x="240" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">This week</text><text x="240" y="736" font-size="26" fill="#00FF88" font-weight="700" text-anchor="start">39</text><text x="240" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Dec 27 – Dec 29</text>
+<text x="240" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">This week</text><text x="240" y="736" font-size="26" fill="#00FF88" font-weight="700" text-anchor="start">39</text><text x="240" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Dec 27 – Dec 30</text>
 <text x="440" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Best day</text><text x="440" y="736" font-size="26" fill="#00FF88" font-weight="700" text-anchor="start">40</text><text x="440" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Mar 31</text>
 <rect x="640" y="640" width="340" height="140" rx="8" fill="#ffffff" stroke="#d1d9e0"/><text x="660" y="672" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">Streaks</text>
 <text x="660" y="703" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">Longest</text><text x="660" y="736" font-size="26" fill="#00FF88" font-weight="700" text-anchor="start">2<tspan font-size="15" font-weight="400"> days</tspan></text><text x="660" y="761" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Jan 30 – Jan 31</text>
